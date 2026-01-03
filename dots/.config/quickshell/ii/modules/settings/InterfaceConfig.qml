@@ -382,8 +382,18 @@ ContentPage {
         
         ContentSubsection {
             title: Translation.tr("Google Lens")
-            
+
+            ConfigSwitch {
+                buttonIcon: "search"
+                text: Translation.tr("Enable Google Lens")
+                checked: Config.options.search.imageSearch.enabled
+                onCheckedChanged: {
+                    Config.options.search.imageSearch.enabled = checked;
+                }
+            }
+
             ConfigSelectionArray {
+                enabled: Config.options.search.imageSearch.enabled
                 currentValue: Config.options.search.imageSearch.useCircleSelection ? "circle" : "rectangles"
                 onSelected: newValue => {
                     Config.options.search.imageSearch.useCircleSelection = (newValue === "circle");

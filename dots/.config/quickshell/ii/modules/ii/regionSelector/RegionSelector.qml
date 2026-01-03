@@ -47,6 +47,9 @@ Scope {
     }
 
     function search() {
+        if (!Config.options.search.imageSearch.enabled) {
+            return;
+        }
         root.action = RegionSelection.SnipAction.Search
         if (Config.options.search.imageSearch.useCircleSelection) {
             root.selectionMode = RegionSelection.SelectionMode.Circle
